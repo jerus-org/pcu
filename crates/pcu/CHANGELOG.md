@@ -5,9 +5,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-11-29
+
+Summary: Added[1], Changed[1], Chore[2], Fixed[5]
+
+### Added
+
+ - feat!: allow only bots in the allow list
+
+### Fixed
+
+ - fix: read the policy when the checkout is a partial clone
+ - fix(deps): update rust crate rstest to 0.29.0
+ - fix(deps): update rust crate sigstore to 0.15.1
+ - fix: authenticate fetches and never wait for a prompt in CI
+ - fix: replace a release asset with a valid delete
+
+### Changed
+
+ - refactor: build generic GitHub routes with api_route
+
 ## [0.6.42] - 2026-11-21
 
-Summary: Added[4], Chore[5], Documentation[1], Fixed[8]
+Summary: Added[4], Chore[6], Documentation[1], Fixed[8]
 
 ### Added
 
@@ -901,7 +921,8 @@ Summary: Added[11], Build[1], Changed[40], Chore[15], Documentation[7], Fixed[14
 
  - chore(deps): update rust crate rstest to 0.21.0
 
-[Unreleased]: https://github.com/jerus-org/pcu/compare/v0.6.41...HEAD
+[Unreleased]: https://github.com/jerus-org/pcu/compare/v0.6.42...HEAD
+[0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
 [0.6.41]: https://github.com/jerus-org/pcu/compare/v0.6.40...v0.6.41
 [0.6.40]: https://github.com/jerus-org/pcu/compare/v0.6.39...v0.6.40
 [0.6.39]: https://github.com/jerus-org/pcu/compare/v0.6.38...v0.6.39
