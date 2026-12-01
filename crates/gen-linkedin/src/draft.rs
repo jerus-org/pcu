@@ -100,11 +100,11 @@ pub struct LinkedinFile {
     pub source_path: Option<PathBuf>,
 }
 
-/// Return today's date as a TOML `Datetime` (date-only).
-fn today() -> Datetime {
-    let today = chrono::Utc::now().date_naive();
-    today
-        .format("%Y-%m-%d")
+/// Return today's date (UTC) as a TOML `Datetime` (date-only).
+pub(crate) fn today() -> Datetime {
+    jiff::tz::TimeZone::UTC
+        .to_datetime(jiff::Timestamp::now())
+        .date()
         .to_string()
         .parse()
         .expect("valid date string")
@@ -354,6 +354,16 @@ mod tests {
         fs::create_dir_all(path.parent().unwrap()).unwrap();
         fs::write(&path, content).unwrap();
         path
+    }
+
+    #[test]
+    fn test_today_is_current_utc_date_only() {
+        let (today, allowed) = crate::test_clock::bracket(today);
+        let text = today.to_string();
+        assert!(allowed.contains(&text), "{text} not in {allowed:?}");
+        assert!(today.date.is_some());
+        assert!(today.time.is_none());
+        assert!(today.offset.is_none());
     }
 
     fn md_with_linkedin(description: &str) -> String {

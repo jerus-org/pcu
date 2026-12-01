@@ -177,14 +177,7 @@ impl Post {
     /// Delete `.linkedin` files for all successfully posted content and write
     /// `[linkedin].published = <today>` into the source markdown file.
     pub fn delete_posted_posts(&mut self) -> Result<&mut Self, PostError> {
-        let today = {
-            let today = chrono::Utc::now().date_naive();
-            today
-                .format("%Y-%m-%d")
-                .to_string()
-                .parse()
-                .expect("valid date")
-        };
+        let today = crate::draft::today();
 
         for li_post in self
             .linkedin_posts
@@ -345,6 +338,30 @@ mod tests {
         assert!(
             content.contains("published ="),
             "frontmatter should contain published: {content}"
+        );
+    }
+
+    #[test]
+    fn test_delete_posted_posts_writes_current_utc_date() {
+        let dir = tempdir().unwrap();
+        let md_path = write_md_with_created(dir.path(), "my-post.md");
+        write_linkedin_file(dir.path(), "post.linkedin", "Hello", Some(&md_path));
+
+        let mut post = Post::new("token", "urn:li:organization:123");
+        post.load(dir.path()).unwrap();
+        post.linkedin_posts[0].set_posted();
+
+        let ((), allowed) = crate::test_clock::bracket(|| {
+            post.delete_posted_posts().unwrap();
+        });
+
+        let published =
+            crate::frontmatter_writeback::read_linkedin_date_field(&md_path, "published")
+                .expect("published date written")
+                .to_string();
+        assert!(
+            allowed.contains(&published),
+            "published {published} should be a UTC date in {allowed:?}"
         );
     }
 
