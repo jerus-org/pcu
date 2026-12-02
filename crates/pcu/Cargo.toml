@@ -22,7 +22,6 @@ categories = ["development-tools::build-utils", "command-line-utilities"]
 base64.workspace = true
 base62.workspace = true
 cargo_toml.workspace = true
-chrono = { workspace = true, features = ["serde"] }
 clap.workspace = true
 clap-verbosity-flag.workspace = true
 color-eyre.workspace = true
@@ -33,6 +32,7 @@ gen-linkedin = { workspace = true, optional = true }
 git2.workspace = true
 git2_credentials.workspace = true
 gql_client.workspace = true
+jiff = { workspace = true, features = ["serde"] }
 kdeets.workspace = true
 reqwest.workspace = true
 keep-a-changelog.workspace = true

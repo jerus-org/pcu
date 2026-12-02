@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use tracing::instrument;
 
@@ -67,7 +67,7 @@ pub(crate) struct Tagger {
 pub(crate) struct Commit {
     oid: String,
     #[serde(rename = "committedDate")]
-    committed_date: DateTime<Utc>,
+    committed_date: Timestamp,
     author: Author,
 }
 
@@ -81,7 +81,7 @@ pub(crate) struct Author {
 pub(crate) struct CommitTarget {
     oid: String,
     #[serde(rename = "committedDate")]
-    committed_date: DateTime<Utc>,
+    committed_date: Timestamp,
     author: Author,
 }
 
@@ -170,5 +170,41 @@ mod tests {
         let data: GetTag = serde_json::from_str(response).unwrap();
 
         assert_eq!(data.repository._ref.target.name, "hcaptcha-v3.0.20");
+    }
+
+    fn commit_json(date: &str) -> String {
+        format!(r#"{{"oid":"abc","committedDate":"{date}","author":{{"name":"n","email":"e"}}}}"#)
+    }
+
+    #[test]
+    fn committed_date_accepts_rfc3339_with_offset() {
+        for date in [
+            "2026-04-03T10:20:30Z",
+            "2026-04-03T10:20:30+01:00",
+            "2026-04-03T10:20:30.123Z",
+        ] {
+            assert!(
+                serde_json::from_str::<Commit>(&commit_json(date)).is_ok(),
+                "Commit should accept {date}"
+            );
+            assert!(
+                serde_json::from_str::<CommitTarget>(&commit_json(date)).is_ok(),
+                "CommitTarget should accept {date}"
+            );
+        }
+    }
+
+    #[test]
+    fn committed_date_rejects_non_timestamps() {
+        for date in ["not a date", "2026-04-03", "2026-04-03T10:20:30", ""] {
+            assert!(
+                serde_json::from_str::<Commit>(&commit_json(date)).is_err(),
+                "Commit should reject {date:?}"
+            );
+            assert!(
+                serde_json::from_str::<CommitTarget>(&commit_json(date)).is_err(),
+                "CommitTarget should reject {date:?}"
+            );
+        }
     }
 }

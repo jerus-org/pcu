@@ -1,5 +1,4 @@
-use chrono::{Datelike, NaiveDate, Utc};
-use keep_a_changelog::{Changelog, Version};
+use keep_a_changelog::{Changelog, NaiveDate, Version};
 
 use crate::Error;
 
@@ -44,8 +43,14 @@ impl ReleaseUnreleased for Changelog {
         log::debug!("version: {version:?}");
         unreleased.set_version(version);
 
-        let today =
-            NaiveDate::from_ymd_opt(Utc::now().year(), Utc::now().month(), Utc::now().day());
+        let now = jiff::tz::TimeZone::UTC
+            .to_datetime(jiff::Timestamp::now())
+            .date();
+        let today = NaiveDate::from_ymd_opt(
+            i32::from(now.year()),
+            now.month().unsigned_abs().into(),
+            now.day().unsigned_abs().into(),
+        );
 
         log::debug!("today: {today:?}");
         if let Some(today) = today {
@@ -147,6 +152,28 @@ mod tests {
         assert_eq!(total_releases, releases.len());
         assert!(prlog.get_unreleased().is_none());
         assert_eq!(new_latest_version, new_version);
+
+        Ok(())
+    }
+    #[test]
+    fn test_release_unreleased_dates_release_with_utc_today() -> Result<(), Error> {
+        let opts = ChangelogParseOptions {
+            url: Some("https://github.com/jerus-org/ci-container".to_string()),
+            head: Some("main".to_string()),
+            tag_prefix: None,
+        };
+        let mut prlog = Changelog::parse_from_file("tests/data/release_prlog.md", Some(opts))
+            .map_err(|e| Error::KeepAChangelog(e.to_string()))?;
+
+        let (result, allowed) = crate::test_clock::bracket(|| prlog.release_unreleased("0.1.2"));
+        result?;
+
+        let date = prlog
+            .releases()
+            .first()
+            .and_then(|r| r.date().map(|d| d.to_string()))
+            .expect("released section has a date");
+        assert!(allowed.contains(&date), "{date} not in {allowed:?}");
 
         Ok(())
     }
