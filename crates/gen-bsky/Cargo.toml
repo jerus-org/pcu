@@ -32,9 +32,9 @@ rustdoc-args = ["--html-in-header", "doc/mermaid-init.html"]
 
 [dependencies]
 base62.workspace = true
+jiff.workspace = true
 simple-mermaid.workspace = true
 bsky-sdk.workspace = true
-chrono.workspace = true
 link-bridge.workspace = true
 log.workspace = true
 regex.workspace = true

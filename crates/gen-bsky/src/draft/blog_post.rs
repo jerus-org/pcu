@@ -169,8 +169,6 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use chrono::{TimeZone, Utc};
-
 pub(crate) mod front_matter;
 
 use bsky_sdk::{
@@ -544,12 +542,12 @@ impl BlogPost {
 /// `BskyDatetime::now()` if the TOML datetime has no date component.
 fn toml_date_to_bsky_datetime(dt: toml::value::Datetime) -> BskyDatetime {
     if let Some(d) = dt.date {
-        if let Some(naive_date) =
-            chrono::NaiveDate::from_ymd_opt(d.year as i32, d.month as u32, d.day as u32)
-        {
-            let naive_dt = naive_date.and_time(chrono::NaiveTime::MIN);
-            let utc_dt = Utc.from_utc_datetime(&naive_dt).fixed_offset();
-            return BskyDatetime::new(utc_dt);
+        // `BskyDatetime` parses RFC 3339, rejects dates that do not exist, and
+        // keeps the parsed text as its serialised form; the microsecond
+        // fraction matches what `BskyDatetime::new` writes.
+        let midnight = format!("{:04}-{:02}-{:02}T00:00:00.000000Z", d.year, d.month, d.day);
+        if let Ok(parsed) = midnight.parse::<BskyDatetime>() {
+            return parsed;
         }
     }
     BskyDatetime::now()
@@ -572,6 +570,45 @@ mod tests {
 
     use super::*;
     use crate::util::test_utils;
+
+    fn toml_date(year: u16, month: u8, day: u8) -> Datetime {
+        Datetime {
+            date: Some(toml::value::Date { year, month, day }),
+            time: None,
+            offset: None,
+        }
+    }
+
+    #[test]
+    fn toml_date_becomes_midnight_utc_year_month_day() {
+        // Day and month differ in each date, so any other field order differs.
+        for (date, expected) in [
+            (toml_date(2026, 4, 13), "2026-04-13T00:00:00.000000Z"),
+            (toml_date(2026, 3, 4), "2026-03-04T00:00:00.000000Z"),
+            (toml_date(2026, 12, 1), "2026-12-01T00:00:00.000000Z"),
+        ] {
+            assert_eq!(toml_date_to_bsky_datetime(date).as_str(), expected);
+        }
+    }
+
+    #[test]
+    fn invalid_or_missing_toml_date_falls_back_to_now() {
+        let missing = Datetime {
+            date: None,
+            time: Some(toml::value::Time {
+                hour: 1,
+                minute: 2,
+                second: Some(3),
+                nanosecond: Some(0),
+            }),
+            offset: None,
+        };
+        for input in [toml_date(2026, 4, 31), toml_date(2026, 2, 30), missing] {
+            let (bsky, allowed) = crate::test_clock::bracket(|| toml_date_to_bsky_datetime(input));
+            let date = bsky.as_str()[..10].to_string();
+            assert!(allowed.contains(&date), "{date} not in {allowed:?}");
+        }
+    }
 
     fn create_test_blog_file(path: &Path, filename: &str, content: &str) -> PathBuf {
         if !path.exists() {

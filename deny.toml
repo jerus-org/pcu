@@ -33,8 +33,9 @@ ignore = [
     # jerus-org/pcu#1037.
     { id = "RUSTSEC-2026-0253", reason = "transitive via sigstore 0.14.0; no fix available upstream" },
 
-    # RUSTSEC-2026-0543: chrono is unmaintained (informational). Used directly and
-    # by eight dependencies. Remove when none depend on it. Tracked: #1153.
+    # RUSTSEC-2026-0543: chrono is unmaintained (informational). No workspace crate
+    # uses it directly; eight dependencies still do. Remove when none depend on it.
+    # Tracked: #1153.
     { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; migration planned, see jerus-org/pcu#1153" },
 
     # RUSTSEC-2026-0542: humantime is unmaintained (informational). Reaches the

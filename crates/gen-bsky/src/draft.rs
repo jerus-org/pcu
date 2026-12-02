@@ -576,13 +576,13 @@ impl Draft {
 ///
 /// ```
 /// # use toml::value::Datetime;
-/// # use chrono::{Utc, Datelike};
 /// # fn today() -> toml::value::Datetime {
 /// #     use toml::value::Date;
+/// #     let now = jiff::tz::TimeZone::UTC.to_datetime(jiff::Timestamp::now());
 /// #     let date = Date {
-/// #         year: Utc::now().year() as u16,
-/// #         month: Utc::now().month() as u8,
-/// #         day: Utc::now().day() as u8,
+/// #         year: now.year().unsigned_abs(),
+/// #         month: now.month().unsigned_abs(),
+/// #         day: now.day().unsigned_abs(),
 /// #     };
 /// #     Datetime {
 /// #         date: Some(date),
@@ -608,21 +608,24 @@ impl Draft {
 ///
 /// # Implementation Notes
 ///
-/// The function performs a single call to `Utc::now()` to get the year, month,
-/// and day components. While this could theoretically result in returning
-/// yesterday's date if called just before midnight UTC, this is extremely
-/// unlikely in practice and the impact would be minimal.
+/// The function reads the UTC clock once and takes the year, month and day
+/// from that single reading, so the three parts always belong to the same date.
 pub(crate) fn today() -> toml::value::Datetime {
-    use chrono::{Datelike, Utc};
-    let now = Utc::now();
-    let date = toml::value::Date {
-        year: now.year() as u16,
-        month: now.month() as u8,
-        day: now.day() as u8,
-    };
+    toml_date(
+        jiff::tz::TimeZone::UTC
+            .to_datetime(jiff::Timestamp::now())
+            .date(),
+    )
+}
 
+/// Render a civil date as a date-only TOML `Datetime`.
+fn toml_date(date: jiff::civil::Date) -> toml::value::Datetime {
     toml::value::Datetime {
-        date: Some(date),
+        date: Some(toml::value::Date {
+            year: date.year().unsigned_abs(),
+            month: date.month().unsigned_abs(),
+            day: date.day().unsigned_abs(),
+        }),
         time: None,
         offset: None,
     }
@@ -640,6 +643,28 @@ mod tests {
     use tempfile::TempDir;
 
     use super::{blog_post::front_matter::FrontMatter, *};
+
+    #[test]
+    fn toml_date_is_year_month_day() {
+        // Day and month differ in each date, so any other field order differs.
+        for (date, expected) in [
+            (jiff::civil::date(2026, 4, 13), "2026-04-13"),
+            (jiff::civil::date(2026, 3, 4), "2026-03-04"),
+            (jiff::civil::date(2026, 12, 1), "2026-12-01"),
+        ] {
+            assert_eq!(super::toml_date(date).to_string(), expected);
+        }
+    }
+
+    #[test]
+    fn today_is_current_utc_date_only() {
+        let (today, allowed) = crate::test_clock::bracket(super::today);
+        let text = today.to_string();
+        assert!(allowed.contains(&text), "{text} not in {allowed:?}");
+        assert!(today.date.is_some());
+        assert!(today.time.is_none());
+        assert!(today.offset.is_none());
+    }
 
     fn get_test_logger(level: LevelFilter) {
         let mut builder = env_logger::Builder::new();
