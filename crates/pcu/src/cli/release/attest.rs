@@ -134,7 +134,7 @@ impl Release {
         log::info!("SHA256({crate_filename}) = {hash_hex}");
 
         // Step 4: Generate SLSA v0.2 provenance JSON
-        let build_started = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
+        let build_started = build_started_now();
         let rust_version = std::process::Command::new("rustc")
             .arg("--version")
             .output()
@@ -226,6 +226,13 @@ impl Release {
 
         Ok(CIExit::Released)
     }
+}
+
+/// The current UTC time at whole-second precision, as `YYYY-MM-DDTHH:MM:SSZ`.
+fn build_started_now() -> String {
+    jiff::Timestamp::from_second(jiff::Timestamp::now().as_second())
+        .expect("current time is in range")
+        .to_string()
 }
 
 /// Returns true if the version string indicates no release is needed.
@@ -683,6 +690,26 @@ mod attest_tests {
             "my-crate-1.2.3.provenance.json",
         ));
     }
+    #[test]
+    fn build_started_is_whole_second_utc_rfc3339() {
+        let (stamp, allowed) = crate::test_clock::bracket(build_started_now);
+        let b = stamp.as_bytes();
+        assert_eq!(b.len(), 20, "{stamp}");
+        for (i, c) in b.iter().enumerate() {
+            match i {
+                4 | 7 => assert_eq!(*c, b'-', "{stamp}"),
+                10 => assert_eq!(*c, b'T', "{stamp}"),
+                13 | 16 => assert_eq!(*c, b':', "{stamp}"),
+                19 => assert_eq!(*c, b'Z', "{stamp}"),
+                _ => assert!(c.is_ascii_digit(), "{stamp}"),
+            }
+        }
+        assert!(
+            allowed.contains(&stamp[..10].to_string()),
+            "{stamp} vs {allowed:?}"
+        );
+    }
+
     #[test]
     fn attestation_assets_already_uploaded_false_when_only_provenance_present() {
         let existing =
