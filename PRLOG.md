@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- refactor-use jiff not chrono in gen-linkedin(pr [#1205])
+
 ### Fixed
 
 - deps: bump curve25519-dalek to 5.1.0(pr [#1208])
@@ -2865,6 +2869,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1200]: https://github.com/jerus-org/pcu/pull/1200
 [#1204]: https://github.com/jerus-org/pcu/pull/1204
 [#1208]: https://github.com/jerus-org/pcu/pull/1208
+[#1205]: https://github.com/jerus-org/pcu/pull/1205
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
