@@ -100,14 +100,20 @@ pub struct LinkedinFile {
     pub source_path: Option<PathBuf>,
 }
 
-/// Return today's date (UTC) as a TOML `Datetime` (date-only).
-pub(crate) fn today() -> Datetime {
-    jiff::tz::TimeZone::UTC
-        .to_datetime(jiff::Timestamp::now())
-        .date()
-        .to_string()
+/// Render a civil date as a date-only TOML `Datetime` (`YYYY-MM-DD`).
+fn toml_date(date: jiff::civil::Date) -> Datetime {
+    format!("{:04}-{:02}-{:02}", date.year(), date.month(), date.day())
         .parse()
         .expect("valid date string")
+}
+
+/// Return today's date (UTC) as a TOML `Datetime` (date-only).
+pub(crate) fn today() -> Datetime {
+    toml_date(
+        jiff::tz::TimeZone::UTC
+            .to_datetime(jiff::Timestamp::now())
+            .date(),
+    )
 }
 
 /// An internal representation of a qualifying blog post.
@@ -354,6 +360,19 @@ mod tests {
         fs::create_dir_all(path.parent().unwrap()).unwrap();
         fs::write(&path, content).unwrap();
         path
+    }
+
+    #[test]
+    fn test_toml_date_is_year_month_day() {
+        // Day and month differ in each date, so Y-M-D, Y-D-M, D-M-Y and M-D-Y
+        // all render differently.
+        for (date, expected) in [
+            (jiff::civil::date(2026, 4, 13), "2026-04-13"),
+            (jiff::civil::date(2026, 3, 4), "2026-03-04"),
+            (jiff::civil::date(2026, 12, 1), "2026-12-01"),
+        ] {
+            assert_eq!(toml_date(date).to_string(), expected);
+        }
     }
 
     #[test]
