@@ -64,11 +64,13 @@ pub(crate) mod test_utils {
 
     #[cfg(test)]
     pub(crate) fn random_name() -> String {
-        use chrono::Utc;
-        let now = Utc::now();
-        let millis = now.timestamp_millis();
+        use std::time::{SystemTime, UNIX_EPOCH};
+        let millis = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("clock after epoch")
+            .as_millis();
 
-        base62::encode(millis as u128)
+        base62::encode(millis)
     }
 
     pub(crate) fn get_test_logger(level: LevelFilter) {

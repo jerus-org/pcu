@@ -1761,8 +1761,8 @@ version = "0.1.47"
 dependencies = [
  "base62",
  "bsky-sdk",
- "chrono",
  "env_logger",
+ "jiff 1.0.2",
  "link-bridge",
  "log",
  "regex",
