@@ -2777,12 +2777,11 @@ dependencies = [
 
 [[package]]
 name = "link-bridge"
-version = "0.2.8"
+version = "0.2.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "461b9163f55d62427b620995ca087e3c272cfd7687cccda8b6c8114b3fa24722"
+checksum = "614bcbd37e1f2b695be792665ff6a82fa8f4db501f6a993637fc0dcc94336cd5"
 dependencies = [
  "base62",
- "chrono",
  "once_cell",
  "regex",
  "serde_json",
