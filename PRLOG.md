@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: bump curve25519-dalek to 5.1.0(pr [#1208])
 - deps: lock file maintenance(pr [#1226])
 - deps: update dependency toolkit to v8.1.1(pr [#1216])
+- deps: update rust crate clap to 4.6.10(pr [#1217])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2878,6 +2879,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1211]: https://github.com/jerus-org/pcu/pull/1211
 [#1226]: https://github.com/jerus-org/pcu/pull/1226
 [#1216]: https://github.com/jerus-org/pcu/pull/1216
+[#1217]: https://github.com/jerus-org/pcu/pull/1217
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
