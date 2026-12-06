@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate clap to 4.6.10(pr [#1217])
 - deps: update rust crate link-bridge to 0.2.10(pr [#1218])
 - deps: update rust crate owo-colors to 4.4.2(pr [#1219])
+- deps: update rust crate rstest to 0.29.1(pr [#1220])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2884,6 +2885,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1217]: https://github.com/jerus-org/pcu/pull/1217
 [#1218]: https://github.com/jerus-org/pcu/pull/1218
 [#1219]: https://github.com/jerus-org/pcu/pull/1219
+[#1220]: https://github.com/jerus-org/pcu/pull/1220
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
