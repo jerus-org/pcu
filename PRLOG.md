@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate toml to 1.2.3(pr [#1222])
 - deps: update rust crate http to 1.6.0(pr [#1223])
 - deps: update rust crate jiff to 1.1.0(pr [#1224])
+- deps: update rust crate serde_json to v1.0.157 [security](pr [#1227])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2894,6 +2895,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1222]: https://github.com/jerus-org/pcu/pull/1222
 [#1223]: https://github.com/jerus-org/pcu/pull/1223
 [#1224]: https://github.com/jerus-org/pcu/pull/1224
+[#1227]: https://github.com/jerus-org/pcu/pull/1227
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
