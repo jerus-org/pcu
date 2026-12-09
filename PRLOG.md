@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate serde_json to v1.0.157 [security](pr [#1227])
 - deps: lock file maintenance(pr [#1231])
 - deps: update rust crate octocrab to 0.55.4(pr [#1229])
+- deps: update rust crate serde_json to 1.0.157(pr [#1230])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2900,6 +2901,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1227]: https://github.com/jerus-org/pcu/pull/1227
 [#1231]: https://github.com/jerus-org/pcu/pull/1231
 [#1229]: https://github.com/jerus-org/pcu/pull/1229
+[#1230]: https://github.com/jerus-org/pcu/pull/1230
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
