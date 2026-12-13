@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor-use jiff not chrono in gen-linkedin(pr [#1205])
 - refactor-use jiff not chrono in pcu(pr [#1210])
 - refactor-use jiff not chrono in gen-bsky(pr [#1211])
+- chore-update the pcu.toml comment(pr [#1232])
 
 ### Fixed
 
@@ -2904,6 +2905,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1229]: https://github.com/jerus-org/pcu/pull/1229
 [#1230]: https://github.com/jerus-org/pcu/pull/1230
 [#1233]: https://github.com/jerus-org/pcu/pull/1233
+[#1232]: https://github.com/jerus-org/pcu/pull/1232
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
