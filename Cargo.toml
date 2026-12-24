@@ -10,7 +10,7 @@ rust-version = "1.91"
 repository = "https://github.com/jerus-org/pcu"
 
 [workspace.dependencies]
-aws-lc-rs = "1.19.0"
+aws-lc-rs = "1.20.0"
 base64 = "0.23.1"
 base62 = "2.2.6"
 bsky-sdk = "0.2.0"
