@@ -44,8 +44,9 @@ jobs:
   # build cache + compiler version) and #438 (optional_builds cache split +
   # non-blocking failures). Both shipped in toolkit v6.1.0; this repo is on
   # v7.1.0, so the workflow below now calls the real toolkit/required_builds,
-  # toolkit/idiomatic_rust, toolkit/msrv_build, toolkit/test_doc_build, and
-  # toolkit/optional_builds jobs directly.
+  # toolkit/idiomatic_rust, toolkit/msrv_build and toolkit/test_doc_build
+  # jobs directly. optional_builds is split into optional-build and
+  # optional-build-report, below.
   git-only-build:
     description: >
       Assert the git-only surface (default-features = false) still builds and
@@ -96,6 +97,112 @@ jobs:
             cargo check --no-default-features --features linkedin --package pcu
             cargo tree --target all --no-default-features --features linkedin --package pcu > /tmp/pcu-tree-linkedin.txt
             scripts/assert-crate-absent.sh /tmp/pcu-tree-linkedin.txt "--target all --no-default-features --features linkedin" lru bsky-sdk
+
+  # Nightly and beta builds that never block the workflow.
+  #
+  # SECURITY: this job compiles code the branch controls, so it holds NO
+  # secrets (see test-setup). It records which toolchains failed in the
+  # workspace and exits 0; `optional-build-report` files the issue.
+  optional-build:
+    executor:
+      name: toolkit/rust_env_rolling
+    steps:
+      - checkout
+      - restore_cache:
+          name: Restore dependency cache
+          keys:
+            - 'deps-v1-{{ arch }}-{{ checksum "Cargo.lock" }}'
+            - deps-v1-{{ arch }}-
+      - restore_cache:
+          name: Restore toolchain cache
+          keys:
+            - optional-rustup-v1-{{ arch }}-
+      - run:
+          name: Build nightly and beta
+          command: |
+            mkdir -p /tmp/optional-build
+            failed=""
+            for toolchain in nightly beta; do
+              if ! cargo "+${toolchain}" build --all-features; then
+                echo "${toolchain} build FAILED"
+                failed="${failed:+${failed} and }${toolchain}"
+              fi
+            done
+            printf '%s\n' "${failed}" > /tmp/optional-build/failed
+      - persist_to_workspace:
+          root: /tmp
+          paths:
+            - optional-build/failed
+      - save_cache:
+          name: Save dependency cache
+          key: 'deps-v1-{{ arch }}-{{ checksum "Cargo.lock" }}'
+          paths:
+            - ~/.cargo/registry
+            - ~/.cargo/git
+      - save_cache:
+          name: Save toolchain cache
+          key: optional-rustup-v1-{{ arch }}-
+          paths:
+            - ~/.rustup
+
+  # Files the tracking issue for a failed `optional-build`.
+  #
+  # The bot token lives here, in a job that checks out and builds nothing. The
+  # workspace file comes from a job running branch-controlled code, so it is
+  # only ever compared with the three expected values, never executed or
+  # interpolated. Branch and commit come from this job's own environment.
+  optional-build-report:
+    executor:
+      name: toolkit/base_env
+    steps:
+      - attach_workspace:
+          at: /tmp
+      - run:
+          name: Determine build failure summary
+          command: |
+            set -eo pipefail
+            case "$(cat /tmp/optional-build/failed)" in
+              "")
+                echo "All optional builds passed."
+                circleci-agent step halt
+                exit 0
+                ;;
+              nightly) toolchains="nightly" ;;
+              beta) toolchains="beta" ;;
+              "nightly and beta") toolchains="nightly and beta" ;;
+              *)
+                echo "Unexpected optional-build result; refusing to report it."
+                exit 1
+                ;;
+            esac
+            printf 'export ISSUE_TITLE=%q\n' \
+              "ci: optional_builds ${toolchains} failure on ${CIRCLE_BRANCH}" >> "$BASH_ENV"
+            echo 'export ISSUE_BODY_FILE=/tmp/optional_builds_issue_body.md' >> "$BASH_ENV"
+            echo 'export COMMENT_BODY_FILE=/tmp/optional_builds_pr_comment.md' >> "$BASH_ENV"
+            cat > /tmp/optional_builds_issue_body.md \<<BODY
+            ## Optional build failure
+
+            **Toolchains:** ${toolchains}
+            **Branch:** ${CIRCLE_BRANCH}
+            **Commit:** ${CIRCLE_SHA1}
+            **CI Job:** ${CIRCLE_BUILD_URL}
+            BODY
+            cat > /tmp/optional_builds_pr_comment.md \<<COMMENT
+            ## :warning: Optional build failure: reviewer action may be needed
+
+            The \`optional-build\` job failed on the **${toolchains}** toolchain.
+            This does not block the PR but you may want to investigate before approving.
+
+            | | |
+            |---|---|
+            | **Branch** | ${CIRCLE_BRANCH} |
+            | **Commit** | ${CIRCLE_SHA1} |
+            | **CI Job** | ${CIRCLE_BUILD_URL} |
+
+            A tracking issue has been filed on this repository.
+            COMMENT
+      - toolkit/create_issue
+      - toolkit/comment_pr
 
   # Builds pcu from the branch under test and hands the binary to the test-*
   # jobs through the workspace.
@@ -542,10 +649,20 @@ workflows:
           filters:
             branches:
               ignore: main
-      - toolkit/optional_builds:
+      - optional-build:
           filters:
             branches:
               ignore: main
+      # Same-repository branches only: a fork's `pull/N` ref gets no context.
+      - optional-build-report:
+          context: bot-check
+          requires:
+            - optional-build
+          filters:
+            branches:
+              ignore:
+                - main
+                - /pull\/[0-9]+/
       - git-only-build:
           filters:
             branches:
