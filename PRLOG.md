@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor-use jiff not chrono in gen-bsky(pr [#1211])
 - chore-update the pcu.toml comment(pr [#1232])
 - docs-drop the stale enforcement limitation(pr [#1234])
+- refactor-replace git2_credentials and update git2 to 0.22(pr [#1252])
 
 ### Fixed
 
@@ -2910,6 +2911,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1232]: https://github.com/jerus-org/pcu/pull/1232
 [#1234]: https://github.com/jerus-org/pcu/pull/1234
 [#1235]: https://github.com/jerus-org/pcu/pull/1235
+[#1252]: https://github.com/jerus-org/pcu/pull/1252
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
