@@ -731,7 +731,7 @@ impl GitOps for Client {
         let local_branch = self
             .git_repo
             .find_branch(self.branch_or_main(), BranchType::Local)?;
-        log::trace!("Found local branch: {}", local_branch.name()?.unwrap());
+        log::trace!("Found local branch: {}", local_branch.name()?);
 
         if log_enabled!(log::Level::Trace) {
             list_tags();
