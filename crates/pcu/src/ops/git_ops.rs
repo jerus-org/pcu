@@ -1,6 +1,5 @@
 use std::{
     fmt::Display,
-    io::IsTerminal,
     path::{Path, PathBuf},
     process::Command,
 };
@@ -10,12 +9,11 @@ use git2::{
     build::CheckoutBuilder, BranchType, Direction, FetchOptions, Oid, PushOptions, RemoteCallbacks,
     Signature, Status, StatusOptions,
 };
-use git2_credentials::{CredentialHandler, CredentialUI};
 use log::log_enabled;
 use owo_colors::{OwoColorize, Style};
 use tracing::instrument;
 
-use super::gpg_sign::GpgSigner;
+use super::{credential_handler::CredentialHandler, gpg_sign::GpgSigner};
 use crate::{
     client::graphql::{GraphQLGetOpenPRs, GraphQLGetTag, GraphQLLabelPR},
     Client, Error,
@@ -972,33 +970,6 @@ fn ensure_fast_forward(branch: &str, behind: usize) -> Result<(), Error> {
     Ok(())
 }
 
-/// Whether a person can answer a credential prompt: only with a terminal on
-/// stdin and outside CI, where a prompt would wait for an answer that never
-/// comes until the step times out.
-fn prompt_allowed(stdin_is_terminal: bool, ci: Option<&str>) -> bool {
-    stdin_is_terminal && ci.is_none_or(str::is_empty)
-}
-
-/// A credential UI that never asks: it fails at once, so the caller can say
-/// which remote has no credential.
-struct NoPrompt;
-
-impl CredentialUI for NoPrompt {
-    fn ask_user_password(
-        &self,
-        _username: &str,
-    ) -> Result<(String, String), Box<dyn std::error::Error>> {
-        Err("prompting is off".into())
-    }
-
-    fn ask_ssh_passphrase(
-        &self,
-        _passphrase_prompt: &str,
-    ) -> Result<String, Box<dyn std::error::Error>> {
-        Err("prompting is off".into())
-    }
-}
-
 /// How many times the token is offered before it counts as rejected. libgit2
 /// asks again only when the server refuses what it was given, so a second ask
 /// is allowed for a legitimate re-authentication; a third means the token is
@@ -1011,29 +982,18 @@ struct GitCredentials {
     token: String,
     handler: CredentialHandler,
     token_offers: u8,
-    prompting: bool,
 }
 
 impl GitCredentials {
     fn new(token: &str) -> Self {
-        let prompting = prompt_allowed(
-            std::io::stdin().is_terminal(),
-            std::env::var("CI").ok().as_deref(),
-        );
-        Self::with_config(token, git2::Config::open_default().unwrap(), prompting)
+        Self::with_config(token, git2::Config::open_default().unwrap())
     }
 
-    fn with_config(token: &str, config: git2::Config, prompting: bool) -> Self {
-        let handler = if prompting {
-            CredentialHandler::new(config)
-        } else {
-            CredentialHandler::new_with_ui(config, Box::new(NoPrompt))
-        };
+    fn with_config(token: &str, config: git2::Config) -> Self {
         Self {
             token: token.to_string(),
-            handler,
+            handler: CredentialHandler::new(config),
             token_offers: 0,
-            prompting,
         }
     }
 
@@ -1055,16 +1015,20 @@ impl GitCredentials {
         }
         self.handler
             .try_next_credential(url, username, allowed)
-            .map_err(|e| {
-                if self.prompting {
-                    e
-                } else {
-                    git2::Error::from_str(&format!(
-                        "no credential for {url} and prompting is off ({e}): set a token, \
-                         configure a git credential helper or use an SSH remote"
-                    ))
-                }
-            })
+            .map_err(|e| explain_refusal(url, allowed, e))
+    }
+}
+
+/// Adds the ways to supply a password to a refusal of a password request; an
+/// SSH refusal is returned as it is, since a token or helper does not help.
+fn explain_refusal(url: &str, allowed: git2::CredentialType, error: git2::Error) -> git2::Error {
+    if allowed.contains(git2::CredentialType::USER_PASS_PLAINTEXT) {
+        git2::Error::from_str(&format!(
+            "no credential for {url} ({error}): set a token, configure a git \
+             credential helper or use an SSH remote"
+        ))
+    } else {
+        error
     }
 }
 
@@ -1365,20 +1329,8 @@ mod tests {
     }
 
     #[test]
-    fn prompting_needs_a_terminal_and_no_ci() {
-        assert!(prompt_allowed(true, None));
-        assert!(prompt_allowed(true, Some("")));
-        assert!(
-            !prompt_allowed(false, None),
-            "no terminal, nobody can answer"
-        );
-        assert!(!prompt_allowed(true, Some("true")), "CI never answers");
-        assert!(!prompt_allowed(false, Some("true")));
-    }
-
-    #[test]
     fn credentials_offer_the_token_twice_then_say_it_was_rejected() {
-        let mut creds = GitCredentials::with_config("tok", git2::Config::new().unwrap(), false);
+        let mut creds = GitCredentials::with_config("tok", git2::Config::new().unwrap());
         let plaintext = git2::CredentialType::USER_PASS_PLAINTEXT;
         let url = "https://example.test/o/r.git";
 
@@ -1400,8 +1352,25 @@ mod tests {
     }
 
     #[test]
-    fn without_a_credential_and_with_prompting_off_the_error_names_the_remote() {
-        let mut creds = GitCredentials::with_config("", git2::Config::new().unwrap(), false);
+    fn only_a_password_refusal_advises_a_token_or_helper() {
+        let url = "git@example.test:o/r.git";
+        let refusal = || git2::Error::from_str("no more ssh keys to try");
+
+        let ssh = explain_refusal(url, git2::CredentialType::SSH_KEY, refusal());
+        let password = explain_refusal(url, git2::CredentialType::USER_PASS_PLAINTEXT, refusal());
+
+        assert_eq!(ssh.message(), "no more ssh keys to try");
+        assert!(password.message().contains("set a token"), "{password}");
+        assert!(
+            password.message().contains("no more ssh keys"),
+            "{password}"
+        );
+        assert!(password.message().contains("example.test"), "{password}");
+    }
+
+    #[test]
+    fn without_a_credential_the_error_names_the_remote_and_the_ways_to_supply_one() {
+        let mut creds = GitCredentials::with_config("", git2::Config::new().unwrap());
 
         let err = creds
             .next(
@@ -1414,7 +1383,7 @@ mod tests {
 
         let message = err.message().to_string();
         assert!(message.contains("example.test/o/r.git"), "{message}");
-        assert!(message.contains("prompting is off"), "{message}");
+        assert!(message.contains("set a token"), "{message}");
     }
 
     /// A minimal HTTP server for the git smart protocol's first request:
@@ -1491,14 +1460,14 @@ mod tests {
             .remote("origin", &format!("http://{addr}/org/repo.git"))
             .unwrap();
 
-        let creds = GitCredentials::with_config("", git2::Config::new().unwrap(), false);
+        let creds = GitCredentials::with_config("", git2::Config::new().unwrap());
         let err = client
             .fetch_branch_with("main", creds)
             .unwrap_err()
             .to_string();
 
         assert!(err.contains(&addr.to_string()), "{err}");
-        assert!(err.contains("prompting is off"), "{err}");
+        assert!(err.contains("set a token"), "{err}");
     }
 
     #[test]

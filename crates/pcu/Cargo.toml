@@ -30,7 +30,6 @@ env_logger.workspace = true
 gen-bsky = { workspace = true, optional = true }
 gen-linkedin = { workspace = true, optional = true }
 git2.workspace = true
-git2_credentials.workspace = true
 gql_client.workspace = true
 jiff = { workspace = true, features = ["serde"] }
 kdeets.workspace = true

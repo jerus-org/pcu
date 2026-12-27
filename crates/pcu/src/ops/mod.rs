@@ -1,4 +1,5 @@
 mod ci_env;
+mod credential_handler;
 mod git_ops;
 pub mod git_signature_ops;
 mod gpg_ops;
