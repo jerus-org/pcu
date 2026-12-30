@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update dependency toolkit to v8.1.4(pr [#1237])
 - deps: update rust crate aws-lc-rs to 1.20.0(pr [#1238])
 - deps: update rust crate base62 to 2.3.0(pr [#1239])
+- deps: update rust crate env_logger to 0.11.13(pr [#1240])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2920,6 +2921,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1237]: https://github.com/jerus-org/pcu/pull/1237
 [#1238]: https://github.com/jerus-org/pcu/pull/1238
 [#1239]: https://github.com/jerus-org/pcu/pull/1239
+[#1240]: https://github.com/jerus-org/pcu/pull/1240
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
