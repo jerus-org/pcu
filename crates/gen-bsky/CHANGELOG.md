@@ -3,7 +3,20 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.48] - 2026-12-30
+
+Summary: Changed[1], Dependencies[14]
+
+### Changed
+
+ - refactor: use jiff not chrono in gen-bsky
+
+### Dependencies
+
+ - Updated dependencies: walkdir 3, bsky-sdk 0.3.0, tokio 1.55.1, thiserror 2.0.27, serde 1.0.230, jiff 1.1.1, env_logger 0.11.13, base62 2.3.0, unicode-segmentation 1.14.0, serde_json 1.0.157, toml 1.2.3, link-bridge 0.2.10
+ - fix(deps): update rust crate serde_json to v1.0.157 [security]
 
 ## [0.1.47] - 2026-11-29
 
@@ -15,199 +28,191 @@ Summary: Fixed[1]
 
 ## [0.1.46] - 2026-11-21
 
-Summary: Chore[1], Fixed[5]
+Summary: Dependencies[5]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate walkdir to 2.5.1
- - fix(deps): update rust crate url to 2.5.9
- - fix(deps): update rust crate toml to 1.2.2
- - fix(deps): update rust crate env_logger to 0.11.12
- - fix(deps): update rust crate regex to 1.13.2
+ - Updated dependencies: walkdir 2.5.1, url 2.5.9, toml 1.2.2, env_logger 0.11.12, regex 1.13.2
 
 ## [0.1.45] - 2026-11-16
 
-Summary: Chore[1], Fixed[4]
+Summary: Dependencies[4]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate toml to 1.2.1
- - fix(deps): update rust crate bsky-sdk to 0.2.0
- - fix(deps): update rust crate log to 0.4.35
- - fix(deps): update rust crate link-bridge to 0.2.8
+ - Updated dependencies: toml 1.2.1, bsky-sdk 0.2.0, log 0.4.35, link-bridge 0.2.8
 
 ## [0.1.44] - 2026-10-22
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate tokio to 1.54.1
 
 ## [0.1.43] - 2026-10-14
 
-Summary: Chore[2], Fixed[5]
+Summary: Dependencies[4], Fixed[1]
 
 ### Fixed
 
- - fix(deps): update rust crate tokio to 1.53.3
  - fix: cargo fmt --all
- - fix(deps): update rust crate serde_json to 1.0.154
- - fix(deps): update rust crate toml to 1.1.8
- - fix(deps): update rust crate tokio to 1.53.2
+
+### Dependencies
+
+ - Updated dependencies: tokio 1.53.3, serde_json 1.0.154, toml 1.1.8
 
 ## [0.1.42] - 2026-10-01
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.41] - 2026-09-30
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.40] - 2026-09-28
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.39] - 2026-09-24
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate thiserror to 2.0.21
 
 ## [0.1.38] - 2026-09-23
 
-Summary: Chore[1], Fixed[2]
+Summary: Dependencies[2]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate toml to 1.1.6
- - fix(deps): update rust crate base62 to 2.2.6
+ - Updated dependencies: toml 1.1.6, base62 2.2.6
 
 ## [0.1.37] - 2026-08-28
 
-Summary: Chore[1], Fixed[2]
+Summary: Dependencies[2]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate link-bridge to 0.2.7
- - fix(deps): update rust crate log to 0.4.34
+ - Updated dependencies: link-bridge 0.2.7, log 0.4.34
 
 ## [0.1.36] - 2026-08-19
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.35] - 2026-08-16
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.34] - 2026-08-12
 
-Summary: Chore[1], Fixed[2]
+Summary: Dependencies[2]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate toml to 1.1.4
- - fix(deps): update rust crate thiserror to 2.0.20
+ - Updated dependencies: toml 1.1.4, thiserror 2.0.20
 
 ## [0.1.33] - 2026-07-31
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.32] - 2026-07-23
 
-Summary: Chore[1], Fixed[4]
+Summary: Dependencies[4]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate toml to 1.1.3
- - fix(deps): update rust crate tokio to 1.53.1
- - fix(deps): update rust crate thiserror to 2.0.19
- - fix(deps): update rust crate regex to 1.13.1
+ - Updated dependencies: toml 1.1.3, tokio 1.53.1, thiserror 2.0.19, regex 1.13.1
 
 ## [0.1.31] - 2026-06-26
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.30] - 2026-06-26
 
-Summary: Chore[2], Documentation[3], Fixed[2]
+Summary: Dependencies[1], Fixed[1]
 
 ### Fixed
 
- - fix(deps): update rust crate env_logger to 0.11.11
  - fix: repair gen-bsky doctests (21 failing)
+
+### Dependencies
+
+ - fix(deps): update rust crate env_logger to 0.11.11
 
 ## [0.1.29] - 2026-06-23
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.28] - 2026-06-22
 
-Summary: Chore[1], Fixed[3]
+Summary: Dependencies[2], Fixed[1]
 
 ### Fixed
 
- - fix(deps): update rust crate log to 0.4.33
- - fix(deps): update rust crate link-bridge to 0.2.6
  - fix: include docs/lib.md in gen-bsky package
+
+### Dependencies
+
+ - Updated dependencies: log 0.4.33, link-bridge 0.2.6
 
 ## [0.1.27] - 2026-06-18
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.26] - 2026-06-18
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.25] - 2026-06-17
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.24] - 2026-06-12
 
-Summary: Chore[2], Fixed[5]
+Summary: Dependencies[4], Security[1]
 
-### Fixed
+### Security
 
- - fix(deps): update rust crate regex to 1.12.4
- - fix(deps): update rust crate unicode-segmentation to 1.13.3
- - fix(deps): update rust crate log to 0.4.32
- - fix(deps): update rust crate chrono to 0.4.45
- - fix(deps): update rust crate serde_json to 1.0.150
+ - chore(gen-bsky): aquamarine -> simple-mermaid
+
+### Dependencies
+
+ - Updated dependencies: regex 1.12.4, unicode-segmentation 1.13.3, log 0.4.32, serde_json 1.0.150
 
 ## [0.1.23] - 2026-05-21
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.22] - 2026-05-20
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate tokio to 1.52.3
 
 ## [0.1.21] - 2026-04-18
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate tokio to 1.52.1
 
 ## [0.1.20] - 2026-04-09
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.19] - 2026-04-07
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.18] - 2026-04-06
 
-Summary: Added[1], Chore[1], Fixed[7]
+Summary: Added[1], Dependencies[5], Fixed[2]
 
 ### Added
 
@@ -215,140 +220,128 @@ Summary: Added[1], Chore[1], Fixed[7]
 
 ### Fixed
 
- - fix(deps): update rust crate unicode-segmentation to 1.13.2
- - fix(deps): update rust crate tokio to 1.51.0
- - fix(deps): update rust crate toml to 1.1.2
- - fix(deps): update rust crate link-bridge to 0.2.5
- - fix(deps): update rust crate bsky-sdk to 0.1.24
  - fix(gen-bsky): fix fmt and remove unused import
  - fix(gen-bsky): make bsky post write idempotent
 
+### Dependencies
+
+ - Updated dependencies: unicode-segmentation 1.13.2, tokio 1.51.0, toml 1.1.2, link-bridge 0.2.5, bsky-sdk 0.1.24
+
 ## [0.1.17] - 2026-03-28
 
-Summary: Chore[1], Fixed[2]
+Summary: Dependencies[2]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate env_logger to 0.11.10
- - fix(deps): update rust crate toml to 1.1.0
+ - Updated dependencies: env_logger 0.11.10, toml 1.1.0
 
 ## [0.1.16] - 2026-03-19
 
-Summary: Chore[1], Fixed[2]
+Summary: Dependencies[2]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate toml to 1.0.7
- - fix(deps): update rust crate base62 to 2.2.4
+ - Updated dependencies: toml 1.0.7, base62 2.2.4
 
 ## [0.1.15] - 2026-03-12
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate link-bridge to 0.2.4
 
 ## [0.1.14] - 2026-03-11
 
-Summary: Chore[1], Fixed[2]
+Summary: Dependencies[2]
 
-### Fixed
+### Dependencies
 
- - fix(deps): update rust crate tempfile to 3.27.0
- - fix(deps): update rust crate toml to 1.0.6
+ - Updated dependencies: tempfile 3.27.0, toml 1.0.6
 
 ## [0.1.13] - 2026-03-10
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.12] - 2026-03-09
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.11] - 2026-03-06
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate toml to 1.0.4
 
 ## [0.1.10] - 2026-03-03
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate tokio to 1.50.0
 
 ## [0.1.9] - 2026-02-27
 
-Summary: Chore[1], Fixed[2]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate tempfile to 3.26.0
- - fix(deps): update rust crate chrono to 0.4.44
 
 ## [0.1.8] - 2026-02-23
 
-Summary: Chore[1], Fixed[7]
+Summary: Dependencies[6], Security[1]
 
-### Fixed
+### Security
 
- - fix(deps): update rust crate toml to 1.0.3
- - fix(deps): update rust crate toml to v1
- - fix(deps): update rust crate tempfile to 3.25.0
- - fix(deps): update rust crate toml to 0.9.12
- - fix(deps): update rust crate regex to 1.12.3
- - fix(deps): update rust crate env_logger to 0.11.9
  - fix(deps): bump MSRV to 1.88 for time security fix
+
+### Dependencies
+
+ - Updated dependencies: toml 1.0.3, tempfile 3.25.0, regex 1.12.3, env_logger 0.11.9
 
 ## [0.1.7] - 2026-01-31
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.6] - 2026-01-31
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.5] - 2026-01-31
 
-Summary: Chore[1], Fixed[1]
+Summary: Dependencies[1]
 
-### Fixed
+### Dependencies
 
  - fix(deps): update rust crate tokio to 1.49.0
 
 ## [0.1.4] - 2026-01-30
 
-Summary: Changed[1], Chore[1], Fixed[6]
-
-### Fixed
-
- - fix(deps): update rust crate url to 2.5.8
- - fix(deps): update rust crate toml to 0.9.11
- - fix(deps): update rust crate thiserror to 2.0.18
- - fix(deps): update rust crate serde_json to 1.0.149
- - fix(deps): update rust crate bsky-sdk to 0.1.23
- - fix(deps): update rust crate chrono to 0.4.43
+Summary: Changed[1], Dependencies[5]
 
 ### Changed
 
  - ♻️ refactor(front_matter): simplify option handling
 
+### Dependencies
+
+ - Updated dependencies: url 2.5.8, toml 0.9.11, thiserror 2.0.18, serde_json 1.0.149, bsky-sdk 0.1.23
+
 ## [0.1.3] - 2026-01-13
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.2] - 2026-01-10
 
-Summary: Chore[1]
+No notable changes.
 
 ## [0.1.1] - 2026-01-10
 
-Summary: Added[18], Changed[18], Chore[9], Continuous Integration[1], Documentation[29], Fixed[30], Testing[12]
+Summary: Added[18], Changed[18], Dependencies[21], Fixed[8]
 
 ### Added
 
@@ -376,30 +369,8 @@ Summary: Added[18], Changed[18], Chore[9], Continuous Integration[1], Documentat
  - fix: use NEW_VERSION env var in release hooks
  - fix: redirect error messages to stderr in release hooks
  - fix: address SonarQube shell script code smells
- - fix(deps): update rust crate tempfile to 3.24.0
- - fix(deps): update rust crate toml to 0.9.10
- - fix(deps): update rust crate serde_json to 1.0.147
- - fix(deps): update rust crate log to 0.4.29
  - 🐛 fix(post): address potential data race in testing
- - fix(deps): update rust crate tokio to 1.48.0
- - fix(deps): update rust crate tempfile to 3.23.0
- - fix(deps): update rust crate regex to 1.12.2
- - fix(deps): update rust crate toml to 0.9.8
- - fix(deps): update rust crate thiserror to 2.0.17
- - fix(deps): update rust crate serde to 1.0.228
- - fix(deps): update rust crate bsky-sdk to 0.1.22
- - fix(deps): update rust crate url to 2.5.7
- - fix(deps): update rust crate toml to 0.9.7
- - fix(deps): update rust crate regex to 1.11.2
- - fix(deps): update rust crate log to 0.4.28
- - fix(deps): update rust crate chrono to 0.4.42
- - fix(deps): update rust crate base62 to 2.2.3
  - 🐛 fix(docs): correct doc attribute for rustdoc configuration
- - fix(deps): update rust crate toml to 0.9.5
- - fix(deps): update rust crate tokio to 1.47.1
- - fix(deps): update rust crate thiserror to 2.0.16
- - fix(deps): update rust crate serde_json to 1.0.143
- - fix(deps): update rust crate bsky-sdk to 0.1.21
  - 🐛 fix(blog_post): handle missing filename in path
  - 🐛 fix(draft): update function signature for referrer file writing
  - 🐛 fix(draft): correct error message for TomlDatetimeParse
@@ -425,13 +396,17 @@ Summary: Added[18], Changed[18], Chore[9], Continuous Integration[1], Documentat
  - ♻️ refactor(post): modularize and enhance post handling
  - ♻️ refactor(post): rename and restructure post module
 
+### Dependencies
+
+ - Updated dependencies: tempfile 3.24.0, toml 0.9.10, serde_json 1.0.147, log 0.4.29, tokio 1.48.0, regex 1.12.2, thiserror 2.0.17, serde 1.0.228, bsky-sdk 0.1.22, url 2.5.7, base62 2.2.3
+
 ## [0.1.0] - 2025-08-12
 
-Summary: Documentation[1]
+No notable changes.
 
 ## [0.0.1] - 2025-08-12
 
-Summary: Added[21], Build[4], Changed[25], Chore[5], Documentation[10], Fixed[70], Testing[1]
+Summary: Added[21], Changed[25], Dependencies[63], Fixed[4]
 
 ### Added
 
@@ -463,72 +438,6 @@ Summary: Added[21], Build[4], Changed[25], Chore[5], Documentation[10], Fixed[70
  - 🐛 fix(draft): handle path stripping error in blog path collection
  - 🐛 fix(draft): correct file path handling in get_files function
  - 🐛 fix(error): uncomment error variants for better error handling
- - fix(deps): update rust crate toml to 0.9.2
- - fix(deps): update rust crate tokio to 1.46.1
- - fix(deps): update rust crate tempfile to 3.20.0
- - fix(deps): update rust crate serde_json to 1.0.141
- - fix(deps): update rust crate url to 2.5.4
- - fix(deps): update rust crate toml to 0.8.23
- - fix(deps): update rust crate bsky-sdk to 0.1.20
- - fix(deps): update rust crate toml to 0.8.22
- - fix(deps): update rust crate chrono to 0.4.41
- - fix(deps): update rust crate bsky-sdk to 0.1.19
- - fix(deps): update rust crate tokio to 1.44.2
- - fix(deps): update rust crate env_logger to 0.11.8
- - fix(deps): update rust crate bsky-sdk to 0.1.18
- - fix(deps): update rust crate log to 0.4.27
- - fix(deps): update rust crate log to 0.4.27
- - fix(deps): update rust crate tempfile to 3.19.1
- - fix(deps): update rust crate tokio to 1.44.1
- - fix(deps): update rust crate serde to 1.0.219
- - fix(deps): update rust crate env_logger to 0.11.7
- - fix(deps): update rust crate thiserror to 2.0.12
- - fix(deps): update rust crate chrono to 0.4.40
- - fix(deps): update rust crate log to 0.4.26
- - fix(deps): update rust crate serde to 1.0.218
- - fix(deps): update rust crate tokio to 1.43.0
- - fix(deps): update rust crate thiserror to 2.0.11
- - fix(deps): update rust crate log to 0.4.25
- - fix(deps): update rust crate tokio to 1.42.0
- - fix(deps): update rust crate serde to 1.0.217
- - fix(deps): update rust crate thiserror to 2.0.9
- - fix(deps): update rust crate env_logger to 0.11.6
- - fix(deps): update rust crate thiserror to 2.0.8
- - fix(deps): update rust crate thiserror to 2.0.6
- - fix(deps): update rust crate serde to 1.0.216
- - fix(deps): update rust crate chrono to 0.4.39
- - fix(deps): update rust crate thiserror to 2.0.4
- - fix(deps): update rust crate thiserror to 2.0.3
- - fix(deps): update rust crate serde to 1.0.215
- - fix(deps): update rust crate thiserror to 2.0.2
- - fix(deps): update rust crate thiserror to 2.0.1
- - fix(deps): update rust crate tokio to 1.41.1
- - fix(deps): update rust crate thiserror to v2
- - fix(deps): update rust crate thiserror to 1.0.68
- - fix(deps): update rust crate url to 2.5.3
- - fix(deps): update rust crate thiserror to 1.0.67
- - fix(deps): update rust crate thiserror to 1.0.66
- - fix(deps): update rust crate serde to 1.0.214
- - fix(deps): update rust crate regex to 1.11.1
- - fix(deps): update rust crate thiserror to 1.0.65
- - fix(deps): update rust crate serde to 1.0.213
- - fix(deps): update rust crate tokio to 1.41.0
- - fix(deps): update rust crate serde to 1.0.211
- - fix(deps): update rust crate regex to 1.11.0
- - fix(deps): update rust crate thiserror to 1.0.64
- - fix(deps): update rust crate tokio to 1.40.0
- - fix(deps): update rust crate serde to 1.0.210
- - fix(deps): update rust crate regex to 1.10.6
- - fix(deps): update rust crate env_logger to 0.11.5
- - fix(deps): update rust crate tokio to 1.39.0
- - fix(deps): update rust crate tokio to 1.38.1
- - fix(deps): update rust crate thiserror to 1.0.63
- - fix(deps): update rust crate url to 2.5.2
- - fix(deps): update rust crate regex to 1.10.5
- - fix(deps): update rust crate tokio to 1.38.0
- - fix(deps): update rust crate log to 0.4.22
- - fix(deps): update rust crate log to v0.4.22
- - fix(deps): update rust crate url to v2.5.2
 
 ### Changed
 
@@ -558,53 +467,58 @@ Summary: Added[21], Build[4], Changed[25], Chore[5], Documentation[10], Fixed[70
  - ♻️ refactor(gen-bsky): streamline error handling
  - ♻️ refactor(lib): restructure gen-bsky module
 
-[Unreleased]: https://github.com/jerus-org/pcu/compare/v0.1.46...HEAD
-[0.1.46]: https://github.com/jerus-org/pcu/compare/v0.1.45...v0.1.46
-[0.1.45]: https://github.com/jerus-org/pcu/compare/v0.1.44...v0.1.45
-[0.1.44]: https://github.com/jerus-org/pcu/compare/v0.1.43...v0.1.44
-[0.1.43]: https://github.com/jerus-org/pcu/compare/v0.1.42...v0.1.43
-[0.1.42]: https://github.com/jerus-org/pcu/compare/v0.1.41...v0.1.42
-[0.1.41]: https://github.com/jerus-org/pcu/compare/v0.1.40...v0.1.41
-[0.1.40]: https://github.com/jerus-org/pcu/compare/v0.1.39...v0.1.40
-[0.1.39]: https://github.com/jerus-org/pcu/compare/v0.1.38...v0.1.39
-[0.1.38]: https://github.com/jerus-org/pcu/compare/v0.1.37...v0.1.38
-[0.1.37]: https://github.com/jerus-org/pcu/compare/v0.1.36...v0.1.37
-[0.1.36]: https://github.com/jerus-org/pcu/compare/v0.1.35...v0.1.36
-[0.1.35]: https://github.com/jerus-org/pcu/compare/v0.1.34...v0.1.35
-[0.1.34]: https://github.com/jerus-org/pcu/compare/v0.1.33...v0.1.34
-[0.1.33]: https://github.com/jerus-org/pcu/compare/v0.1.32...v0.1.33
-[0.1.32]: https://github.com/jerus-org/pcu/compare/v0.1.31...v0.1.32
-[0.1.31]: https://github.com/jerus-org/pcu/compare/v0.1.30...v0.1.31
-[0.1.30]: https://github.com/jerus-org/pcu/compare/v0.1.29...v0.1.30
-[0.1.29]: https://github.com/jerus-org/pcu/compare/v0.1.28...v0.1.29
-[0.1.28]: https://github.com/jerus-org/pcu/compare/v0.1.27...v0.1.28
-[0.1.27]: https://github.com/jerus-org/pcu/compare/v0.1.26...v0.1.27
-[0.1.26]: https://github.com/jerus-org/pcu/compare/v0.1.25...v0.1.26
-[0.1.25]: https://github.com/jerus-org/pcu/compare/v0.1.24...v0.1.25
-[0.1.24]: https://github.com/jerus-org/pcu/compare/v0.1.23...v0.1.24
-[0.1.23]: https://github.com/jerus-org/pcu/compare/v0.1.22...v0.1.23
-[0.1.22]: https://github.com/jerus-org/pcu/compare/v0.1.21...v0.1.22
-[0.1.21]: https://github.com/jerus-org/pcu/compare/v0.1.20...v0.1.21
-[0.1.20]: https://github.com/jerus-org/pcu/compare/v0.1.19...v0.1.20
-[0.1.19]: https://github.com/jerus-org/pcu/compare/v0.1.18...v0.1.19
-[0.1.18]: https://github.com/jerus-org/pcu/compare/v0.1.17...v0.1.18
-[0.1.17]: https://github.com/jerus-org/pcu/compare/v0.1.16...v0.1.17
-[0.1.16]: https://github.com/jerus-org/pcu/compare/v0.1.15...v0.1.16
-[0.1.15]: https://github.com/jerus-org/pcu/compare/v0.1.14...v0.1.15
-[0.1.14]: https://github.com/jerus-org/pcu/compare/v0.1.13...v0.1.14
-[0.1.13]: https://github.com/jerus-org/pcu/compare/v0.1.12...v0.1.13
-[0.1.12]: https://github.com/jerus-org/pcu/compare/v0.1.11...v0.1.12
-[0.1.11]: https://github.com/jerus-org/pcu/compare/v0.1.10...v0.1.11
-[0.1.10]: https://github.com/jerus-org/pcu/compare/v0.1.9...v0.1.10
-[0.1.9]: https://github.com/jerus-org/pcu/compare/v0.1.8...v0.1.9
-[0.1.8]: https://github.com/jerus-org/pcu/compare/v0.1.7...v0.1.8
-[0.1.7]: https://github.com/jerus-org/pcu/compare/v0.1.6...v0.1.7
-[0.1.6]: https://github.com/jerus-org/pcu/compare/v0.1.5...v0.1.6
-[0.1.5]: https://github.com/jerus-org/pcu/compare/v0.1.4...v0.1.5
-[0.1.4]: https://github.com/jerus-org/pcu/compare/v0.1.3...v0.1.4
-[0.1.3]: https://github.com/jerus-org/pcu/compare/v0.1.2...v0.1.3
-[0.1.2]: https://github.com/jerus-org/pcu/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/jerus-org/pcu/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/jerus-org/pcu/compare/v0.0.1...v0.1.0
-[0.0.1]: https://github.com/jerus-org/pcu/releases/tag/v0.0.1
+### Dependencies
+
+ - Updated dependencies: toml 0.9.2, tokio 1.46.1, tempfile 3.20.0, serde_json 1.0.141, url 2.5.4, bsky-sdk 0.1.20, env_logger 0.11.8, log 0.4.27, serde 1.0.219, thiserror 2.0.12, regex 1.11.1
+
+[0.1.48]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.47...gen-bsky-v0.1.48
+[0.1.47]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.46...gen-bsky-v0.1.47
+[0.1.46]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.45...gen-bsky-v0.1.46
+[0.1.45]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.44...gen-bsky-v0.1.45
+[0.1.44]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.43...gen-bsky-v0.1.44
+[0.1.43]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.42...gen-bsky-v0.1.43
+[0.1.42]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.41...gen-bsky-v0.1.42
+[0.1.41]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.40...gen-bsky-v0.1.41
+[0.1.40]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.39...gen-bsky-v0.1.40
+[0.1.39]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.38...gen-bsky-v0.1.39
+[0.1.38]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.37...gen-bsky-v0.1.38
+[0.1.37]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.36...gen-bsky-v0.1.37
+[0.1.36]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.35...gen-bsky-v0.1.36
+[0.1.35]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.34...gen-bsky-v0.1.35
+[0.1.34]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.33...gen-bsky-v0.1.34
+[0.1.33]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.32...gen-bsky-v0.1.33
+[0.1.32]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.31...gen-bsky-v0.1.32
+[0.1.31]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.30...gen-bsky-v0.1.31
+[0.1.30]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.29...gen-bsky-v0.1.30
+[0.1.29]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.28...gen-bsky-v0.1.29
+[0.1.28]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.27...gen-bsky-v0.1.28
+[0.1.27]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.26...gen-bsky-v0.1.27
+[0.1.26]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.25...gen-bsky-v0.1.26
+[0.1.25]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.24...gen-bsky-v0.1.25
+[0.1.24]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.23...gen-bsky-v0.1.24
+[0.1.23]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.22...gen-bsky-v0.1.23
+[0.1.22]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.21...gen-bsky-v0.1.22
+[0.1.21]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.20...gen-bsky-v0.1.21
+[0.1.20]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.19...gen-bsky-v0.1.20
+[0.1.19]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.18...gen-bsky-v0.1.19
+[0.1.18]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.17...gen-bsky-v0.1.18
+[0.1.17]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.16...gen-bsky-v0.1.17
+[0.1.16]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.15...gen-bsky-v0.1.16
+[0.1.15]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.14...gen-bsky-v0.1.15
+[0.1.14]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.13...gen-bsky-v0.1.14
+[0.1.13]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.12...gen-bsky-v0.1.13
+[0.1.12]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.11...gen-bsky-v0.1.12
+[0.1.11]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.10...gen-bsky-v0.1.11
+[0.1.10]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.9...gen-bsky-v0.1.10
+[0.1.9]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.8...gen-bsky-v0.1.9
+[0.1.8]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.7...gen-bsky-v0.1.8
+[0.1.7]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.6...gen-bsky-v0.1.7
+[0.1.6]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.5...gen-bsky-v0.1.6
+[0.1.5]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.4...gen-bsky-v0.1.5
+[0.1.4]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.3...gen-bsky-v0.1.4
+[0.1.3]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.2...gen-bsky-v0.1.3
+[0.1.2]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.1...gen-bsky-v0.1.2
+[0.1.1]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.1.0...gen-bsky-v0.1.1
+[0.1.0]: https://github.com/jerus-org/pcu/compare/gen-bsky-v0.0.1...gen-bsky-v0.1.0
+[0.0.1]: https://github.com/jerus-org/pcu/releases/tag/gen-bsky-v0.0.1
 
