@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: lock file maintenance(pr [#1235])
 - deps: update rust crate unicode-segmentation to 1.14.0(pr [#1246])
 - deps: update dependency toolkit to v8.1.4(pr [#1237])
+- deps: update rust crate aws-lc-rs to 1.20.0(pr [#1238])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2916,6 +2917,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1252]: https://github.com/jerus-org/pcu/pull/1252
 [#1246]: https://github.com/jerus-org/pcu/pull/1246
 [#1237]: https://github.com/jerus-org/pcu/pull/1237
+[#1238]: https://github.com/jerus-org/pcu/pull/1238
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
