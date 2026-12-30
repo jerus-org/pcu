@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate base62 to 2.3.0(pr [#1239])
 - deps: update rust crate env_logger to 0.11.13(pr [#1240])
 - deps: update rust crate jiff to 1.1.1(pr [#1241])
+- deps: update rust crate octocrab to 0.55.7(pr [#1242])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2924,6 +2925,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1239]: https://github.com/jerus-org/pcu/pull/1239
 [#1240]: https://github.com/jerus-org/pcu/pull/1240
 [#1241]: https://github.com/jerus-org/pcu/pull/1241
+[#1242]: https://github.com/jerus-org/pcu/pull/1242
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
