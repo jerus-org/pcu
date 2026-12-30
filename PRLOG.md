@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update tracing packages(pr [#1256])
 - deps: update rust crate bsky-sdk to 0.3.0(pr [#1257])
 - deps: update rust crate sigstore to 0.16.0(pr [#1258])
+- deps: update rust crate uuid to 1.30.0(pr [#1259])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2942,6 +2943,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1256]: https://github.com/jerus-org/pcu/pull/1256
 [#1257]: https://github.com/jerus-org/pcu/pull/1257
 [#1258]: https://github.com/jerus-org/pcu/pull/1258
+[#1259]: https://github.com/jerus-org/pcu/pull/1259
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
