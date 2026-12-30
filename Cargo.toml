@@ -47,7 +47,7 @@ octocrab = { version = "0.55.7", default-features = false, features = [
 ] }
 openidconnect = { version = "4.1.1", default-features = false }
 owo-colors = "4.4.2"
-pcu-release-assets = { path = "crates/pcu-release-assets", version = "0.1.10" }
+pcu-release-assets = { path = "crates/pcu-release-assets", version = "0.1.11" }
 regex = "1.13.2"
 reqwest = { version = "0.13.6", default-features = false, features = ["rustls"] }
 rstest = "0.29.1"
