@@ -1716,7 +1716,7 @@ dependencies = [
 
 [[package]]
 name = "gen-linkedin"
-version = "0.1.40"
+version = "0.1.41"
 dependencies = [
  "jiff 1.1.1",
  "log",
