@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate serde to 1.0.230(pr [#1243])
 - deps: update rust crate thiserror to 2.0.27(pr [#1244])
 - deps: update rust crate tokio to 1.55.1(pr [#1245])
+- deps: update rust crate openidconnect to 4.1.1(pr [#1254])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2932,6 +2933,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1243]: https://github.com/jerus-org/pcu/pull/1243
 [#1244]: https://github.com/jerus-org/pcu/pull/1244
 [#1245]: https://github.com/jerus-org/pcu/pull/1245
+[#1254]: https://github.com/jerus-org/pcu/pull/1254
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
