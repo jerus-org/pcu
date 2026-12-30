@@ -45,8 +45,7 @@ jobs:
   # non-blocking failures). Both shipped in toolkit v6.1.0; this repo is on
   # v7.1.0, so the workflow below now calls the real toolkit/required_builds,
   # toolkit/idiomatic_rust, toolkit/msrv_build and toolkit/test_doc_build
-  # jobs directly. optional_builds is split into optional-build and
-  # optional-build-report, below.
+  # jobs directly.
   git-only-build:
     description: >
       Assert the git-only surface (default-features = false) still builds and
@@ -149,7 +148,7 @@ jobs:
   #
   # The bot token lives here, in a job that checks out and builds nothing. The
   # workspace file comes from a job running branch-controlled code, so it is
-  # only ever compared with the three expected values, never executed or
+  # only ever compared with the expected values, never executed or
   # interpolated. Branch and commit come from this job's own environment.
   optional-build-report:
     executor:
@@ -161,6 +160,10 @@ jobs:
           name: Determine build failure summary
           command: |
             set -eo pipefail
+            if [ ! -f /tmp/optional-build/failed ]; then
+              echo "No optional-build result in the workspace; refusing to report."
+              exit 1
+            fi
             case "$(cat /tmp/optional-build/failed)" in
               "")
                 echo "All optional builds passed."
@@ -178,7 +181,6 @@ jobs:
             printf 'export ISSUE_TITLE=%q\n' \
               "ci: optional_builds ${toolchains} failure on ${CIRCLE_BRANCH}" >> "$BASH_ENV"
             echo 'export ISSUE_BODY_FILE=/tmp/optional_builds_issue_body.md' >> "$BASH_ENV"
-            echo 'export COMMENT_BODY_FILE=/tmp/optional_builds_pr_comment.md' >> "$BASH_ENV"
             cat > /tmp/optional_builds_issue_body.md \<<BODY
             ## Optional build failure
 
@@ -187,22 +189,15 @@ jobs:
             **Commit:** ${CIRCLE_SHA1}
             **CI Job:** ${CIRCLE_BUILD_URL}
             BODY
-            cat > /tmp/optional_builds_pr_comment.md \<<COMMENT
-            ## :warning: Optional build failure: reviewer action may be needed
-
-            The \`optional-build\` job failed on the **${toolchains}** toolchain.
-            This does not block the PR but you may want to investigate before approving.
-
-            | | |
-            |---|---|
-            | **Branch** | ${CIRCLE_BRANCH} |
-            | **Commit** | ${CIRCLE_SHA1} |
-            | **CI Job** | ${CIRCLE_BUILD_URL} |
-
-            A tracking issue has been filed on this repository.
-            COMMENT
-      - toolkit/create_issue
-      - toolkit/comment_pr
+      # No label: the bot token can create issues but not apply labels, and a
+      # refused label would fail this job after the issue exists.
+      - run:
+          name: Create GitHub issue
+          command: |
+            pcu create-issue \
+              --title "${ISSUE_TITLE}" \
+              --body "$(cat "${ISSUE_BODY_FILE}")" \
+              --no-label
 
   # Builds pcu from the branch under test and hands the binary to the test-*
   # jobs through the workspace.
@@ -624,7 +619,7 @@ workflows:
       # matrix jobs needed.
       #
       # No branch filter here (unlike required_builds/msrv_build/test_doc_build/
-      # optional_builds below): "security with sonarcloud" runs on main and
+      # optional-build below): "security with sonarcloud" runs on main and
       # requires this job for its clippy_report. CircleCI does not run a job
       # whose `requires` dependency was itself filtered out on that branch, so
       # filtering this to ignore: main would silently skip sonarcloud on main
