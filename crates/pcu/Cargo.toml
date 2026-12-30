@@ -1,6 +1,6 @@
 [package]
 name = "pcu"
-version = "0.7.0"
+version = "0.7.1"
 edition.workspace = true
 authors.workspace = true
 description = "A CI tool to update change log in a PR"
@@ -106,4 +106,4 @@ bin-dir = "{ bin }{ binary-ext }"
 # pcu has nothing to replace and the signature is published unverifiable.
 [package.metadata.binstall.signing]
 algorithm = "minisign"
-pubkey = "RWRzXiiv//m9jveQiM0Mi2IiSB3ToUtM4o5vT8qGKRKh7qdmojkyKVJY"
+pubkey = "U0zk27+zUCRcFfADqrAn+IsgIvqy+Vq7dAytsqw4Iw2KwPp3K1fr4pjz"
