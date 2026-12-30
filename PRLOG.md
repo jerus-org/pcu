@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update rust crate serde_json to 1.0.157(pr [#1230])
 - deps: update ecdsa to 0.17.1(pr [#1233])
 - deps: lock file maintenance(pr [#1235])
+- deps: update rust crate unicode-segmentation to 1.14.0(pr [#1246])
 
 ## [0.7.0] - 2026-11-29
 
@@ -2912,6 +2913,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#1234]: https://github.com/jerus-org/pcu/pull/1234
 [#1235]: https://github.com/jerus-org/pcu/pull/1235
 [#1252]: https://github.com/jerus-org/pcu/pull/1252
+[#1246]: https://github.com/jerus-org/pcu/pull/1246
 [Unreleased]: https://github.com/jerus-org/pcu/compare/v0.7.0...HEAD
 [0.7.0]: https://github.com/jerus-org/pcu/compare/v0.6.42...v0.7.0
 [0.6.42]: https://github.com/jerus-org/pcu/compare/v0.6.41...v0.6.42
